@@ -1,0 +1,100 @@
+/* Cores principais */
+body {
+    background-color: #fcfcfc;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #03030300;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 3px solid #727171;
+}
+
+.title__container {
+    padding: 10px;
+    border-bottom: 2px solid #000000;
+}
+
+.cursos__container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+/* Card do curso */
+.curso {
+    width: 280px;
+    border: 1px solid #727171;
+    padding: 15px;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.curso h3 {
+    margin-top: 0;
+}
+
+/* Categorias */
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.categorias div {
+    border: 1px solid #5e5e5e;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+/* Botões */
+.botoes {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn__saiba__mais,
+.btn__inscrever {
+    padding: 6px 10px;
+    border: 1px solid #ff0000;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Cores principais dos botões */
+.btn__saiba__mais {
+    color: #ff0000;
+    background: #ffffff;
+}
+
+.btn__inscrever {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+/* Hover */
+.btn__saiba__mais:hover,
+.btn__inscrever:hover {
+    background: #990000;
+    border-color: #990000;
+    color: #ffffff;
+}
+
+/* Footer */
+.footer {
+    background: #333333;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px;
+    border-top: 2px solid #444444;
+    margin-top: 20px;
+}
