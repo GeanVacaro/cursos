@@ -1,100 +1,520 @@
-/* Cores principais */
-body {
-    background-color: #fcfcfc;
-    font-family: Arial, Helvetica, sans-serif;
+/* Variáveis de Cores (Ajuste conforme o seu desejo) */
+:root {
+    --primary-color: #ff6a00; /* Laranja da Busca/Botões */
+    --secondary-color: #4a4a4a; /* Cor de texto padrão */
+    --background-light: #f9f9f9; /* Fundo claro para seções */
+    --text-on-dark: #ffffff; /* Texto em fundos escuros */
+    --purple-banner: #5b43b4; /* Roxo do banner de app */
+}
+
+/* Reset básico e tipografia */
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-header {
-    background: #03030300;
-    color: #ffffff;
+body {
+    font-family: Arial, sans-serif; /* Substitua por uma fonte moderna como Poppins ou Montserrat */
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #333;
+    margin-bottom: 0.5em;
+}
+
+section {
+    padding: 60px 5%;
     text-align: center;
-    padding: 15px 0;
-    border-bottom: 3px solid #727171;
 }
 
-.title__container {
-    padding: 10px;
-    border-bottom: 2px solid #000000;
-}
-
-.cursos__container {
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    /* Substitua pela URL da sua imagem de fundo grande */
+    background: url('[Image placeholder: Fundo Hero grande]') no-repeat center center/cover;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--text-on-dark);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    padding-top: 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.hero-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20vh; /* Ajuste para centralizar bem */
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: var(--text-on-dark);
+}
+
+.search-bar {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 5px;
+    padding: 5px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar input {
+    border: none;
+    padding: 10px 15px;
+    flex-grow: 1;
+    font-size: 1em;
+    outline: none;
+    background: transparent;
+}
+
+.search-bar button {
+    background: var(--primary-color);
+    color: var(--text-on-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.search-bar button:hover {
+    background: #e65c00;
+}
+
+/* --- FEATURE SECTION --- */
+.features {
+    background: var(--background-light);
+    padding: 40px 5%;
+}
+
+.feature-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.feature-item {
+    flex-basis: 20%;
+    min-width: 150px;
+    margin: 15px;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-on-dark);
+    font-size: 1.5em;
+    /* Aqui você colocará o ícone real (SVG, Font Awesome, etc) */
+}
+
+/* --- DESTINOS POPULARES (CATEGORIAS) --- */
+.destination-categories {
+    display: flex;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 20px;
-    justify-content: center;
+    margin-top: 30px;
 }
 
-/* Card do curso */
-.curso {
-    width: 280px;
-    border: 1px solid #727171;
-    padding: 15px;
-    border-radius: 5px;
-    background: #ffffff;
-}
-
-.curso h3 {
-    margin-top: 0;
-}
-
-/* Categorias */
-.categorias {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin: 8px 0;
-}
-
-.categorias div {
-    border: 1px solid #5e5e5e;
-    padding: 3px 6px;
-    border-radius: 3px;
-    font-size: 13px;
-}
-
-/* Botões */
-.botoes {
-    margin-top: 10px;
-    display: flex;
-    gap: 10px;
-}
-
-.btn__saiba__mais,
-.btn__inscrever {
-    padding: 6px 10px;
-    border: 1px solid #ff0000;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-/* Cores principais dos botões */
-.btn__saiba__mais {
-    color: #ff0000;
-    background: #ffffff;
-}
-
-.btn__inscrever {
-    background: #ff0000;
-    color: #ffffff;
-}
-
-/* Hover */
-.btn__saiba__mais:hover,
-.btn__inscrever:hover {
-    background: #990000;
-    border-color: #990000;
-    color: #ffffff;
-}
-
-/* Footer */
-.footer {
-    background: #333333;
-    color: #ffffff;
+.category-item {
     text-align: center;
+    width: 100px;
+}
+
+.category-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.category-item img:hover {
+    transform: scale(1.05);
+}
+
+/* --- CARTÕES POPULARES DE VIAGEM (GRID) --- */
+.trip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.trip-card {
+    background: var(--text-on-dark);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+}
+
+.trip-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.trip-info {
     padding: 15px;
-    border-top: 2px solid #444444;
+}
+
+.trip-info h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.trip-info button {
+    background: var(--primary-color);
+    color: var(--text-on-dark);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* --- OFERTA DE DESTAQUE (Banner) --- */
+.highlight-offer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--background-light);
+    border-radius: 10px;
+    padding: 40px;
+    margin: 60px 5%;
+    text-align: left;
+    gap: 30px;
+}
+
+.offer-text {
+    flex: 1;
+}
+
+.offer-text h2 {
+    font-size: 2em;
+    line-height: 1.2;
+}
+
+.offer-text button {
+    background: var(--primary-color);
+    color: var(--text-on-dark);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
     margin-top: 20px;
+}
+
+.offer-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.offer-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* --- PACOTES POPULARES/TENDÊNCIAS (GRID) --- */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.package-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- TOP TENDÊNCIAS (Carrossel Layout) --- */
+.top-trending {
+    background: var(--background-light);
+}
+
+.trending-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Permite scroll horizontal */
+    padding: 20px 0;
+    justify-content: space-between; /* Tenta preencher a largura se houver poucos itens */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+.trending-carousel::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.trend-card {
+    flex: 0 0 280px; /* Define largura fixa para cada cartão */
+    background: var(--text-on-dark);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+}
+
+.trend-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.trend-info {
+    padding: 15px;
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+
+.nav-dot.active {
+    background-color: var(--primary-color);
+}
+
+/* --- AVALIAÇÕES DE CLIENTES (Placeholder) --- */
+.customer-reviews {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.review-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.review-dot {
+    width: 50px;
+    height: 50px;
+    background-color: #ddd;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s;
+    /* Adicione a imagem do avatar aqui */
+}
+
+/* --- BANNER DE APP/NEWSLETTER --- */
+.app-banner {
+    background: var(--purple-banner);
+    color: var(--text-on-dark);
+    padding: 40px 5%;
+    margin-bottom: 60px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    gap: 30px;
+}
+
+.banner-content {
+    flex: 1;
+}
+
+.banner-content h2 {
+    color: var(--text-on-dark);
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.app-banner form {
+    display: flex;
+    max-width: 400px;
+}
+
+.app-banner input[type="email"] {
+    padding: 12px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    flex-grow: 1;
+}
+
+.app-banner button {
+    background: var(--primary-color);
+    color: var(--text-on-dark);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+.app-mockup {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.app-mockup img {
+    max-width: 300px;
+    height: auto;
+    /* Ajuste de posição para simular o layout */
+    transform: translateY(20px);
+}
+
+/* --- DESTINOS MAIS VISITADOS (GRID 3 COLUNAS) --- */
+.destination-grid {
+     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.dest-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- RODAPÉ --- */
+.footer {
+    background: #1e1e1e;
+    color: #cccccc;
+    padding: 40px 5%;
+    font-size: 0.9em;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+    gap: 20px;
+}
+
+.footer-col {
+    flex-basis: 20%;
+    min-width: 150px;
+}
+
+.footer-col h3 {
+    color: var(--text-on-dark);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li a {
+    color: #cccccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+}
+
+/* --- RESPONSIVIDADE BÁSICA --- */
+@media (max-width: 900px) {
+    .highlight-offer, .app-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .offer-image, .app-mockup {
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .app-mockup img {
+        transform: none; /* Remove o deslocamento em mobile */
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-columns {
+        justify-content: flex-start;
+    }
+
+    .footer-col {
+        flex-basis: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 2em;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .feature-list {
+        justify-content: center;
+    }
 }
